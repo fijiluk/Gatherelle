@@ -1,0 +1,95 @@
+# ==========================================
+# GATHERELLE - SPRING BOOT BACKEND
+# ==========================================
+
+# Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Java compiled files
+*.class
+
+# Log files
+*.log
+logs/
+
+# ==========================================
+# SENSITIVE CONFIGURATION
+# ==========================================
+
+application.properties
+application-local.properties
+application-dev.properties
+application-prod.properties
+application.yml
+application.yaml
+application-*.yml
+application-*.yaml
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# ==========================================
+# SQL SERVER
+# ==========================================
+
+*.bak
+*.bacpac
+*.mdf
+*.ldf
+*.trn
+
+# ==========================================
+# SECURITY AND CERTIFICATES
+# ==========================================
+
+*.pem
+*.key
+*.p12
+*.jks
+*.pfx
+
+# ==========================================
+# DEVELOPMENT TOOLS
+# ==========================================
+
+# Visual Studio Code
+.vscode/
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# Eclipse and Spring Tool Suite
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache/
+
+# NetBeans
+nbproject/private/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+build/
+
+# ==========================================
+# OPERATING SYSTEM FILES
+# ==========================================
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.swp
+*.bak

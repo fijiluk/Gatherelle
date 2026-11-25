@@ -1,0 +1,55 @@
+# ==========================================
+# GATHERELLE GIT IGNORE
+# ==========================================
+
+# React and Node.js
+node_modules/
+dist/
+build/
+.vite/
+npm-debug.log*
+
+# Java and Spring Boot
+target/
+*.class
+*.log
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Sensitive database configuration
+application.properties
+application-local.properties
+application-prod.properties
+application.yml
+application.yaml
+
+# Database files and backups
+*.bak
+*.bacpac
+*.mdf
+*.ldf
+*.trn
+
+# IDE settings
+.vscode/
+.idea/
+*.iml
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Certificates and private keys
+*.pem
+*.key
+*.p12
+*.jks
+*.pfx
+
+# Temporary files
+*.tmp
+*.swp

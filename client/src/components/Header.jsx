@@ -10,7 +10,9 @@ import gatherelleLogo
   from '../assets/Gatherelle_Logo.png';
 
 function Header() {
+
   return (
+
     <Navbar
       expand="lg"
       className="gatherelle-navbar"
@@ -69,6 +71,13 @@ function Header() {
 
             <Nav.Link
               as={Link}
+              to="/help"
+            >
+              Help Center
+            </Nav.Link>
+
+            <Nav.Link
+              as={Link}
               to="/admin/login"
             >
               Admin
@@ -81,6 +90,7 @@ function Header() {
       </Container>
 
     </Navbar>
+
   );
 }
 

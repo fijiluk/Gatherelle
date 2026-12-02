@@ -7,6 +7,7 @@ import ProtectedRoute from './components/ProtectedRoute.jsx';
 
 import Home from './pages/Home.jsx';
 import PlannerInquiryPage from './pages/PlannerInquiryPage.jsx';
+import HelpCenter from './pages/HelpCenter.jsx';
 
 import AdminPage from './pages/AdminPage.jsx';
 import AdminLogin from './pages/AdminLogin.jsx';
@@ -15,11 +16,16 @@ import AdminProfile from './pages/AdminProfile.jsx';
 import InquiryDetails from './pages/InquiryDetails.jsx';
 
 function App() {
+
   return (
+
     <>
+
       <Header />
 
       <Routes>
+
+        {/* PUBLIC PAGES */}
 
         <Route
           path="/"
@@ -37,6 +43,14 @@ function App() {
         />
 
         <Route
+          path="/help"
+          element={<HelpCenter />}
+        />
+
+
+        {/* ADMIN AUTHENTICATION */}
+
+        <Route
           path="/admin/login"
           element={<AdminLogin />}
         />
@@ -45,6 +59,9 @@ function App() {
           path="/admin/signup"
           element={<AdminSignup />}
         />
+
+
+        {/* PROTECTED ADMIN PAGES */}
 
         <Route
           path="/admin"
@@ -74,7 +91,9 @@ function App() {
         />
 
       </Routes>
+
     </>
+
   );
 }
 

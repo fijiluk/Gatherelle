@@ -1,515 +1,369 @@
 import { Link } from 'react-router';
 
-import Container from 'react-bootstrap/Container';
-import Row from 'react-bootstrap/Row';
-import Col from 'react-bootstrap/Col';
-import Card from 'react-bootstrap/Card';
 import Button from 'react-bootstrap/Button';
+import Container from 'react-bootstrap/Container';
+
+const celebrations = [
+  {
+    icon: '🎂',
+    name: 'Birthdays',
+    color: 'rose',
+  },
+  {
+    icon: '💍',
+    name: 'Weddings',
+    color: 'gold',
+  },
+  {
+    icon: '🎓',
+    name: 'Graduations',
+    color: 'blue',
+  },
+  {
+    icon: '🎉',
+    name: 'Special Events',
+    color: 'sage',
+  },
+];
+
+const colors = [
+  '#7c1720',
+  '#d9a6a0',
+  '#d5ad6d',
+  '#a8b7a0',
+  '#a9bbc8',
+];
 
 function Home() {
+
   return (
-    <>
-      {/* HERO */}
 
-      <section className="gatherelle-hero">
+    <main className="party-home">
 
-        <Container>
+      {/* PARTY HERO SECTION */}
 
-          <Row className="align-items-center">
+      <section className="party-hero">
 
-            <Col lg={7}>
+        {/* CONFETTI DECORATIONS */}
 
-              <p className="gatherelle-eyebrow">
-                Celebrations made beautifully simple
-              </p>
+        <div
+          className="party-confetti"
+          aria-hidden="true"
+        >
 
-              <h1>
-                Find the perfect planner
-                for your special event.
-              </h1>
+          {Array.from({ length: 65 }, (_, index) => (
 
-              <div className="gatherelle-divider-left" />
+            <span
+              key={index}
+              className="confetti-piece"
+              style={{
+                '--confetti-color':
+                  colors[index % colors.length],
 
-              <p className="lead mt-4 mb-4">
-                Gatherelle connects clients with
-                party planners who can help bring
-                birthdays, graduations, baby showers,
-                anniversaries, and special occasions
-                to life.
-              </p>
+                '--confetti-left':
+                  `${(index * 37.7) % 100}%`,
 
-              <div className="d-flex flex-wrap gap-3">
+                '--confetti-top':
+                  `${(index * 23.9) % 100}%`,
 
-                <Button
-                  as={Link}
-                  to="/planners"
-                  variant="dark"
-                  size="lg"
-                >
-                  Find a Planner
-                </Button>
+                '--confetti-rotation':
+                  `${index * 43}deg`,
 
-                <Button
-                  as={Link}
-                  to="/admin/login"
-                  variant="outline-dark"
-                  size="lg"
-                >
-                  Planner Login
-                </Button>
+                '--confetti-delay':
+                  `${index % 7}s`,
+              }}
+            />
 
-              </div>
+          ))}
 
-            </Col>
+        </div>
 
 
-            <Col
-              lg={5}
-              className="mt-5 mt-lg-0"
-            >
+        {/* LEFT BALLOONS */}
 
-              <div className="gatherelle-hero-card">
+        <div
+          className="party-balloons balloons-left"
+          aria-hidden="true"
+        >
 
-                <div className="gatherelle-sparkle">
-                  ✦
-                </div>
+          <div className="party-balloon balloon-rose" />
 
-                <h3>
-                  Your event starts here.
-                </h3>
+          <div className="party-balloon balloon-gold" />
 
-                <p>
-                  Browse planners by location,
-                  explore their profiles, and send
-                  your event inquiry directly to
-                  the planner you choose.
-                </p>
+          <div className="party-balloon balloon-sage" />
 
-                <div className="gatherelle-mini-feature">
-                  <span>♡</span>
-                  Personalized planner profiles
-                </div>
+          <div className="party-balloon balloon-burgundy" />
 
-                <div className="gatherelle-mini-feature">
-                  <span>✦</span>
-                  Location-based searching
-                </div>
+        </div>
 
-                <div className="gatherelle-mini-feature">
-                  <span>♡</span>
-                  Easy client inquiries
-                </div>
 
-              </div>
+        {/* RIGHT BALLOONS */}
 
-            </Col>
+        <div
+          className="party-balloons balloons-right"
+          aria-hidden="true"
+        >
 
-          </Row>
+          <div className="party-balloon balloon-blue" />
 
-        </Container>
+          <div className="party-balloon balloon-rose" />
 
-      </section>
+          <div className="party-balloon balloon-gold" />
 
+          <div className="party-balloon balloon-sage" />
 
-      {/* HOW IT WORKS */}
+        </div>
 
-      <section className="py-5">
 
-        <Container>
+        {/* STREAMERS */}
 
-          <div className="text-center mb-5">
+        <div
+          className="party-streamer streamer-left"
+          aria-hidden="true"
+        />
 
-            <p className="gatherelle-eyebrow">
-              Simple from start to celebration
-            </p>
+        <div
+          className="party-streamer streamer-right"
+          aria-hidden="true"
+        />
 
-            <h2 className="gatherelle-page-title">
-              How Gatherelle Works
-            </h2>
 
-            <div className="gatherelle-divider" />
+        {/* MAIN HOMEPAGE CONTENT */}
 
-            <p className="gatherelle-subtitle">
-              Finding the right planner should
-              feel exciting, not overwhelming.
-            </p>
+        <Container className="party-hero-content">
 
-          </div>
+          <p className="party-eyebrow">
 
+            ✦ Let's celebrate together ✦
 
-          <Row className="g-4">
+          </p>
 
-            <Col md={4}>
+          <h1 className="party-title">
 
-              <Card
-                className="
-                  h-100
-                  gatherelle-feature-card
-                  gatherelle-feature-rose
-                "
-              >
+            Every moment
 
-                <Card.Body className="text-center p-4">
+            <span>
 
-                  <div
-                    className="
-                      gatherelle-step-number
-                      step-rose
-                    "
-                  >
-                    1
-                  </div>
+              deserves a party.
 
-                  <Card.Title>
-                    Find a Planner
-                  </Card.Title>
+            </span>
 
-                  <Card.Text>
-                    Search by city, county,
-                    state, or ZIP code to find
-                    planners serving your area.
-                  </Card.Text>
+          </h1>
 
-                </Card.Body>
+          <div className="party-divider" />
 
-              </Card>
+          <p className="party-description">
 
-            </Col>
+            From life's little moments to life's
+            biggest milestones, find the perfect
+            planner to bring your celebration
+            to life.
 
+          </p>
 
-            <Col md={4}>
 
-              <Card
-                className="
-                  h-100
-                  gatherelle-feature-card
-                  gatherelle-feature-blue
-                "
-              >
+          {/* MAIN BUTTONS */}
 
-                <Card.Body className="text-center p-4">
-
-                  <div
-                    className="
-                      gatherelle-step-number
-                      step-blue
-                    "
-                  >
-                    2
-                  </div>
-
-                  <Card.Title>
-                    Choose Your Match
-                  </Card.Title>
-
-                  <Card.Text>
-                    Review each planner's
-                    information, specialties,
-                    service area, and profile.
-                  </Card.Text>
-
-                </Card.Body>
-
-              </Card>
-
-            </Col>
-
-
-            <Col md={4}>
-
-              <Card
-                className="
-                  h-100
-                  gatherelle-feature-card
-                  gatherelle-feature-sage
-                "
-              >
-
-                <Card.Body className="text-center p-4">
-
-                  <div
-                    className="
-                      gatherelle-step-number
-                      step-sage
-                    "
-                  >
-                    3
-                  </div>
-
-                  <Card.Title>
-                    Send Your Inquiry
-                  </Card.Title>
-
-                  <Card.Text>
-                    Tell your selected planner
-                    about your event. No client
-                    account is required.
-                  </Card.Text>
-
-                </Card.Body>
-
-              </Card>
-
-            </Col>
-
-          </Row>
-
-        </Container>
-
-      </section>
-
-
-      {/* EVENTS */}
-
-      <section className="gatherelle-soft-section py-5">
-
-        <Container>
-
-          <div className="text-center mb-5">
-
-            <p className="gatherelle-eyebrow">
-              Moments worth celebrating
-            </p>
-
-            <h2 className="gatherelle-page-title">
-              Events We Help Bring Together
-            </h2>
-
-            <div className="gatherelle-divider" />
-
-          </div>
-
-
-          <Row className="g-4">
-
-            <Col sm={6} lg={3}>
-
-              <div
-                className="
-                  gatherelle-event-tile
-                  event-birthday
-                "
-              >
-
-                <div className="gatherelle-event-icon">
-                  🎂
-                </div>
-
-                <h5>
-                  Birthdays
-                </h5>
-
-                <p>
-                  From intimate gatherings
-                  to milestone celebrations.
-                </p>
-
-              </div>
-
-            </Col>
-
-
-            <Col sm={6} lg={3}>
-
-              <div
-                className="
-                  gatherelle-event-tile
-                  event-graduation
-                "
-              >
-
-                <div className="gatherelle-event-icon">
-                  🎓
-                </div>
-
-                <h5>
-                  Graduations
-                </h5>
-
-                <p>
-                  Celebrate hard work and
-                  exciting new beginnings.
-                </p>
-
-              </div>
-
-            </Col>
-
-
-            <Col sm={6} lg={3}>
-
-              <div
-                className="
-                  gatherelle-event-tile
-                  event-baby
-                "
-              >
-
-                <div className="gatherelle-event-icon">
-                  ♡
-                </div>
-
-                <h5>
-                  Baby Showers
-                </h5>
-
-                <p>
-                  Create a sweet and memorable
-                  welcome for a growing family.
-                </p>
-
-              </div>
-
-            </Col>
-
-
-            <Col sm={6} lg={3}>
-
-              <div
-                className="
-                  gatherelle-event-tile
-                  event-special
-                "
-              >
-
-                <div className="gatherelle-event-icon">
-                  ✦
-                </div>
-
-                <h5>
-                  Special Occasions
-                </h5>
-
-                <p>
-                  Anniversaries and celebrations
-                  worth remembering.
-                </p>
-
-              </div>
-
-            </Col>
-
-          </Row>
-
-        </Container>
-
-      </section>
-
-
-      {/* ABOUT */}
-
-      <section className="py-5">
-
-        <Container>
-
-          <Row className="align-items-center g-5">
-
-            <Col lg={6}>
-
-              <div className="gatherelle-about-box">
-
-                <span className="gatherelle-about-symbol">
-                  ✦
-                </span>
-
-                <h2>
-                  Gather beautifully.
-                </h2>
-
-                <p>
-                  Every celebration begins with
-                  people coming together. Gatherelle
-                  makes it easier for clients and
-                  planners to connect.
-                </p>
-
-              </div>
-
-            </Col>
-
-
-            <Col lg={6}>
-
-              <p className="gatherelle-eyebrow">
-                About Gatherelle
-              </p>
-
-              <h2 className="gatherelle-page-title">
-                Designed around meaningful
-                celebrations.
-              </h2>
-
-              <div className="gatherelle-divider-left" />
-
-              <p className="mt-4">
-                Gatherelle gives independent
-                party planners their own space
-                to manage client inquiries while
-                giving clients an easy way to
-                discover planners.
-              </p>
-
-              <p>
-                Clients do not need an account.
-                They simply find a planner,
-                share their event information,
-                and submit an inquiry.
-              </p>
-
-              <Button
-                as={Link}
-                to="/planners"
-                variant="outline-dark"
-              >
-                Browse Party Planners
-              </Button>
-
-            </Col>
-
-          </Row>
-
-        </Container>
-
-      </section>
-
-
-      {/* CTA */}
-
-      <section className="pb-5">
-
-        <Container>
-
-          <div className="gatherelle-cta text-center">
-
-            <p className="gatherelle-eyebrow">
-              Ready to start planning?
-            </p>
-
-            <h2>
-              Your celebration deserves
-              the right planner.
-            </h2>
-
-            <p>
-              Browse Gatherelle's party planners
-              and find someone who serves your area.
-            </p>
+          <div className="party-actions">
 
             <Button
               as={Link}
               to="/planners"
-              variant="dark"
-              size="lg"
+              className="party-primary-button"
             >
-              Find Your Planner
+
+              Find Your Planner →
+
             </Button>
+
+            <Button
+              as={Link}
+              to="/admin/signup"
+              className="party-secondary-button"
+            >
+
+              Become a Planner
+
+            </Button>
+
+          </div>
+
+          <p className="party-tagline">
+
+            Plan • Gather • Celebrate
+
+          </p>
+
+        </Container>
+
+      </section>
+
+
+      {/* CELEBRATION CATEGORIES */}
+
+      <section className="party-celebrations">
+
+        <Container>
+
+          <h2 className="party-section-title">
+
+            A Reason to Celebrate
+
+          </h2>
+
+          <div className="celebration-grid">
+
+            {celebrations.map(celebration => (
+
+              <div
+                className="celebration-item"
+                key={celebration.name}
+              >
+
+                <div
+                  className={
+                    `celebration-icon celebration-${celebration.color}`
+                  }
+                  aria-hidden="true"
+                >
+
+                  {celebration.icon}
+
+                </div>
+
+                <span>
+
+                  {celebration.name}
+
+                </span>
+
+              </div>
+
+            ))}
 
           </div>
 
         </Container>
 
       </section>
-    </>
+
+
+      {/* HOW GATHERELLE WORKS */}
+
+      <section className="party-how-it-works">
+
+        <Container>
+
+          <h2 className="party-section-title">
+
+            Your Celebration in Three Simple Steps
+
+          </h2>
+
+          <div className="party-steps">
+
+            <div className="party-step">
+
+              <span className="party-step-number">
+
+                1
+
+              </span>
+
+              <div>
+
+                <h3>Find a Planner</h3>
+
+                <p>Discover talented planners near you.</p>
+
+              </div>
+
+            </div>
+
+
+            <span
+              className="party-step-arrow"
+              aria-hidden="true"
+            >
+
+              →
+
+            </span>
+
+
+            <div className="party-step">
+
+              <span className="party-step-number">
+
+                2
+
+              </span>
+
+              <div>
+
+                <h3>Submit an Inquiry</h3>
+
+                <p>Share your vision and event details.</p>
+
+              </div>
+
+            </div>
+
+
+            <span
+              className="party-step-arrow"
+              aria-hidden="true"
+            >
+
+              →
+
+            </span>
+
+
+            <div className="party-step">
+
+              <span className="party-step-number">
+
+                3
+
+              </span>
+
+              <div>
+
+                <h3>Celebrate!</h3>
+
+                <p>Connect with your planner.</p>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </Container>
+
+      </section>
+
+
+      {/* FOOTER */}
+
+      <footer className="party-footer">
+
+        <Container>
+
+          <p>
+
+            © {new Date().getFullYear()} Gatherelle
+            · Making every moment memorable.
+
+          </p>
+
+        </Container>
+
+      </footer>
+
+    </main>
+
   );
 }
 

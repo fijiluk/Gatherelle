@@ -2069,3 +2069,372 @@ a:hover {
   }
 
 }
+
+/* ==========================================
+   GATHERELLE PARTY HOMEPAGE
+   ========================================== */
+.party-home {
+  --party-burgundy: #7c1720;
+  --party-gold: #b18b51;
+  --party-rose: #d9a6a0;
+  --party-sage: #a8b7a0;
+  --party-blue: #a9bbc8;
+  --party-cream: #fffaf5;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 85px);
+  background-color: var(--party-cream);
+}
+
+/* HERO SECTION */
+.party-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 340px;
+  padding: 35px 20px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f8eeee 0%, #fffaf5 48%, #f0f4ed 100%);
+}
+.party-hero-content {
+  position: relative;
+  z-index: 3;
+  max-width: 750px;
+  text-align: center;
+}
+.party-eyebrow {
+  color: #927039;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+.party-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.7rem, 5vw, 4.6rem);
+  font-weight: 500;
+  line-height: 1.05;
+  color: var(--party-burgundy);
+  margin-bottom: 15px;
+}
+.party-title span {
+  display: block;
+  color: #98713c;
+  font-style: italic;
+  margin-top: 5px;
+}
+.party-divider {
+  width: 70px;
+  height: 3px;
+  margin: 18px auto;
+  border-radius: 5px;
+  background-color: #d5ad6d;
+}
+.party-description {
+  max-width: 540px;
+  margin: 0 auto 22px;
+  color: #655b56;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+.party-tagline {
+  margin-top: 20px;
+  margin-bottom: 0;
+  color: #927039;
+  font-size: 0.75rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+/* HOMEPAGE BUTTONS */
+.party-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.party-primary-button,
+.party-secondary-button {
+  min-width: 180px;
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-weight: 500;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.party-primary-button {
+  background-color: #7c1720 !important;
+  border: 1px solid #7c1720 !important;
+  color: white !important;
+}
+.party-primary-button:hover {
+  background-color: #601018 !important;
+  border-color: #601018 !important;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(124, 23, 32, 0.2);
+}
+.party-secondary-button {
+  background-color: transparent !important;
+  border: 1px solid #7c1720 !important;
+  color: #7c1720 !important;
+}
+.party-secondary-button:hover {
+  background-color: #7c1720 !important;
+  color: white !important;
+  transform: translateY(-3px);
+}
+
+/* CONFETTI DECORATIONS */
+.party-confetti {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  mask-image: linear-gradient(to right, black, transparent 28%, transparent 72%, black);
+}
+.confetti-piece {
+  position: absolute;
+  left: var(--confetti-left);
+  top: var(--confetti-top);
+  width: 9px;
+  height: 5px;
+  background-color: var(--confetti-color);
+  border-radius: 2px;
+  opacity: 0.65;
+  transform: rotate(var(--confetti-rotation));
+  animation: confetti-sway 7s ease-in-out infinite;
+  animation-delay: var(--confetti-delay);
+}
+.confetti-piece:nth-child(3n) {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.confetti-piece:nth-child(5n) {
+  width: 4px;
+  height: 12px;
+}
+@keyframes confetti-sway {
+  0%, 100% { transform: translateY(0) rotate(var(--confetti-rotation)); }
+  50% { transform: translateY(-12px) rotate(calc(var(--confetti-rotation) + 35deg)); }
+}
+
+/* BALLOON DECORATIONS */
+.party-balloons {
+  position: absolute;
+  top: 15px;
+  width: 220px;
+  height: 320px;
+  z-index: 1;
+  pointer-events: none;
+}
+.balloons-left { left: 2%; }
+.balloons-right { right: 2%; }
+.party-balloon {
+  position: absolute;
+  width: 85px;
+  height: 105px;
+  border-radius: 50% 50% 47% 47%;
+  background: radial-gradient(ellipse at 28% 25%, rgba(255, 255, 255, 0.6), var(--balloon-color) 55%, var(--balloon-color) 85%);
+  box-shadow: inset -8px -8px 20px rgba(0, 0, 0, 0.07);
+  animation: balloon-float 5s ease-in-out infinite;
+}
+.party-balloon::before {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: calc(50% - 6px);
+  width: 12px;
+  height: 9px;
+  background-color: var(--balloon-color);
+  clip-path: polygon(50% 0, 0 100%, 100% 100%);
+}
+.party-balloon::after {
+  content: "";
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 49%;
+  width: 14px;
+  height: 110px;
+  border-left: 1px solid #a79583;
+  border-radius: 45%;
+}
+.balloon-rose { --balloon-color: #d9a6b2; }
+.balloon-gold { --balloon-color: #d5b47c; }
+.balloon-sage { --balloon-color: #a8b7a0; }
+.balloon-blue { --balloon-color: #a9bbc8; }
+.balloon-burgundy { --balloon-color: #a85a67; }
+
+/* BALLOON POSITIONS */
+.balloons-left .party-balloon:nth-child(1) {
+  left: 10px; top: 40px; --balloon-angle: -15deg;
+}
+.balloons-left .party-balloon:nth-child(2) {
+  left: 85px; top: 0; --balloon-angle: 12deg; animation-delay: 1s;
+}
+.balloons-left .party-balloon:nth-child(3) {
+  left: 100px; top: 120px; --balloon-angle: 20deg; animation-delay: 2s;
+}
+.balloons-left .party-balloon:nth-child(4) {
+  left: 0; top: 155px; --balloon-angle: -18deg; animation-delay: 0.5s;
+}
+.balloons-right .party-balloon:nth-child(1) {
+  right: 5px; top: 40px; --balloon-angle: 15deg;
+}
+.balloons-right .party-balloon:nth-child(2) {
+  right: 85px; top: 0; --balloon-angle: -12deg; animation-delay: 1.5s;
+}
+.balloons-right .party-balloon:nth-child(3) {
+  right: 100px; top: 120px; --balloon-angle: -20deg; animation-delay: 2.5s;
+}
+.balloons-right .party-balloon:nth-child(4) {
+  right: 0; top: 155px; --balloon-angle: 18deg; animation-delay: 0.8s;
+}
+@keyframes balloon-float {
+  0%, 100% { transform: translateY(0) rotate(var(--balloon-angle, 0deg)); }
+  50% { transform: translateY(-12px) rotate(calc(var(--balloon-angle, 0deg) + 4deg)); }
+}
+
+/* PARTY STREAMERS */
+.party-streamer {
+  position: absolute;
+  width: 45px;
+  height: 100px;
+  border: 4px solid #d5ad6d;
+  border-right-color: transparent;
+  border-radius: 50%;
+  opacity: 0.65;
+  pointer-events: none;
+}
+.streamer-left { bottom: -25px; left: 20%; transform: rotate(30deg); }
+.streamer-right { bottom: -25px; right: 20%; transform: rotate(-30deg); }
+
+/* CELEBRATION CATEGORIES */
+.party-celebrations {
+  padding: 20px 15px;
+  background-color: white;
+  border-top: 1px solid #ebe3da;
+  border-bottom: 1px solid #ebe3da;
+}
+.party-section-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.45rem;
+  font-weight: 500;
+  color: #7c1720;
+  text-align: center;
+  margin-bottom: 16px;
+}
+.celebration-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  max-width: 850px;
+  margin: 0 auto;
+}
+.celebration-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+.celebration-icon {
+  width: 55px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 1.65rem;
+  transition: transform 0.2s ease;
+}
+.celebration-item:hover .celebration-icon { transform: scale(1.1); }
+.celebration-rose { background-color: #f8eeee; border: 1px solid #e5cacc; }
+.celebration-gold { background-color: #fbf4e8; border: 1px solid #e9dbc5; }
+.celebration-blue { background-color: #eef3f6; border: 1px solid #d3dfe7; }
+.celebration-sage { background-color: #f0f4ed; border: 1px solid #d5dfd0; }
+.celebration-item span { color: #655b56; font-size: 0.9rem; font-weight: 500; }
+
+/* HOW GATHERELLE WORKS */
+.party-how-it-works { padding: 20px 15px; background-color: #f8eee8; }
+.party-steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.party-step { display: flex; flex: 1; align-items: center; gap: 12px; }
+.party-step-number {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #d5ad6d;
+  border-radius: 50%;
+  background-color: white;
+  color: #7c1720;
+  font-family: Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: bold;
+}
+.party-step h3 { color: #7c1720; font-size: 0.95rem; font-weight: 600; margin-bottom: 4px; }
+.party-step p { color: #655b56; font-size: 0.8rem; line-height: 1.5; margin-bottom: 0; }
+.party-step-arrow { color: #b18b51; font-size: 1.5rem; }
+
+/* HOMEPAGE FOOTER */
+.party-footer { padding: 12px 15px; background-color: #7c1720; text-align: center; }
+.party-footer p { color: #fffaf5; font-size: 0.75rem; margin-bottom: 0; letter-spacing: 0.5px; }
+
+/* SMALL DESKTOP SCREENS */
+@media (max-height: 800px) and (min-width: 992px) {
+  .party-hero { min-height: 320px; padding: 25px 15px; }
+  .party-title { font-size: clamp(2.5rem, 4.5vw, 4rem); }
+  .party-celebrations, .party-how-it-works { padding: 15px; }
+  .celebration-icon { width: 48px; height: 48px; }
+  .party-section-title { margin-bottom: 12px; }
+}
+
+/* TABLET RESPONSIVENESS */
+@media (max-width: 991px) {
+  .party-balloons { transform: scale(0.7); opacity: 0.7; }
+  .balloons-left { left: -65px; transform-origin: left top; }
+  .balloons-right { right: -65px; transform-origin: right top; }
+  .party-hero-content { max-width: 550px; }
+  .party-steps { gap: 15px; }
+  .party-step { flex-direction: column; text-align: center; }
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 576px) {
+  .party-home { min-height: auto; }
+  .party-hero { min-height: 0; padding: 45px 15px; }
+  .party-balloons { transform: scale(0.4); opacity: 0.35; }
+  .balloons-left { left: -30px; }
+  .balloons-right { right: -30px; }
+  .party-title { font-size: 2.5rem; }
+  .party-eyebrow { font-size: 0.7rem; letter-spacing: 2px; }
+  .party-description { font-size: 0.95rem; }
+  .party-actions { flex-direction: column; align-items: center; }
+  .party-actions .btn { width: 100%; max-width: 260px; }
+  .party-tagline { letter-spacing: 2px; }
+  .celebration-grid { grid-template-columns: repeat(2, 1fr); gap: 25px; }
+  .party-celebrations, .party-how-it-works { padding: 25px 15px; }
+  .party-steps { flex-direction: column; align-items: stretch; }
+  .party-step { flex-direction: row; padding: 10px; text-align: left; }
+  .party-step-arrow { display: none; }
+}
+
+/* ACCESSIBILITY - REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  .party-balloon, .confetti-piece { animation: none; }
+  .party-balloon { transform: rotate(var(--balloon-angle, 0deg)); }
+  .party-primary-button, .party-secondary-button, .celebration-icon { transition: none; }
+  .party-primary-button:hover, .party-secondary-button:hover, .celebration-item:hover .celebration-icon { transform: none; }
+}

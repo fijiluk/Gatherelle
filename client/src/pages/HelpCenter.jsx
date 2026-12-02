@@ -9,12 +9,23 @@ import Button from 'react-bootstrap/Button';
 import Accordion from 'react-bootstrap/Accordion';
 import Modal from 'react-bootstrap/Modal';
 
+import SupportRequestForm
+  from '../components/SupportRequestForm.jsx';
+
 function HelpCenter() {
 
   const [activeGuide, setActiveGuide] = useState(null);
 
+  const [showSupportForm, setShowSupportForm] =
+    useState(false);
+
   function closeGuide() {
     setActiveGuide(null);
+  }
+
+  function openSupportForm() {
+    setActiveGuide(null);
+    setShowSupportForm(true);
   }
 
   const faqs = [
@@ -98,11 +109,15 @@ function HelpCenter() {
       </section>
 
 
+      {/* MAIN HELP CENTER CONTENT */}
+
       <Container className="help-main py-5">
 
         {/* HELP CARDS */}
 
         <Row className="g-4 mb-5">
+
+          {/* CLIENT GUIDE CARD */}
 
           <Col md={4}>
 
@@ -124,9 +139,7 @@ function HelpCenter() {
                 <Button
                   variant="outline-dark"
                   className="mt-auto"
-                  onClick={() =>
-                    setActiveGuide('client')
-                  }
+                  onClick={() => setActiveGuide('client')}
                 >
                   View Guide
                 </Button>
@@ -137,6 +150,8 @@ function HelpCenter() {
 
           </Col>
 
+
+          {/* PLANNER GUIDE CARD */}
 
           <Col md={4}>
 
@@ -158,9 +173,7 @@ function HelpCenter() {
                 <Button
                   variant="outline-dark"
                   className="mt-auto"
-                  onClick={() =>
-                    setActiveGuide('planner')
-                  }
+                  onClick={() => setActiveGuide('planner')}
                 >
                   View Guide
                 </Button>
@@ -171,6 +184,8 @@ function HelpCenter() {
 
           </Col>
 
+
+          {/* TECHNICAL SUPPORT CARD */}
 
           <Col md={4}>
 
@@ -192,9 +207,7 @@ function HelpCenter() {
                 <Button
                   variant="outline-dark"
                   className="mt-auto"
-                  onClick={() =>
-                    setActiveGuide('support')
-                  }
+                  onClick={() => setActiveGuide('support')}
                 >
                   Get Help
                 </Button>
@@ -226,7 +239,6 @@ function HelpCenter() {
 
           </div>
 
-
           <Accordion className="help-accordion">
 
             {faqs.map((faq, index) => (
@@ -257,30 +269,39 @@ function HelpCenter() {
 
         <div className="help-contact-banner text-center mt-5">
 
-          <h3>
-            Still need assistance?
-          </h3>
+          <h3>Still need assistance?</h3>
 
           <p>
             We're here to make your Gatherelle
             experience as simple as possible.
           </p>
 
-          <Button
-            variant="outline-dark"
-            onClick={() =>
-              setActiveGuide('support')
-            }
-          >
-            Get Technical Help
-          </Button>
+          <div className="d-flex flex-wrap justify-content-center gap-3">
+
+            <Button
+              variant="outline-dark"
+              onClick={() => setActiveGuide('support')}
+            >
+              Get Technical Help
+            </Button>
+
+            <Button
+              className="support-submit-button"
+              onClick={openSupportForm}
+            >
+              Submit a Support Request
+            </Button>
+
+          </div>
 
         </div>
 
       </Container>
 
 
-      {/* CLIENT GUIDE POPUP */}
+      {/* =====================================
+          CLIENT GUIDE POPUP
+          ===================================== */}
 
       <Modal
         show={activeGuide === 'client'}
@@ -289,16 +310,16 @@ function HelpCenter() {
         size="lg"
         scrollable
         className="help-modal"
+        aria-labelledby="client-guide-title"
       >
 
         <Modal.Header closeButton>
 
-          <Modal.Title>
+          <Modal.Title id="client-guide-title">
             Client User Guide
           </Modal.Title>
 
         </Modal.Header>
-
 
         <Modal.Body>
 
@@ -310,7 +331,9 @@ function HelpCenter() {
 
           <div className="help-guide-step">
 
-            <span className="help-step-number">1</span>
+            <span className="help-step-number">
+              1
+            </span>
 
             <div>
 
@@ -328,7 +351,9 @@ function HelpCenter() {
 
           <div className="help-guide-step">
 
-            <span className="help-step-number">2</span>
+            <span className="help-step-number">
+              2
+            </span>
 
             <div>
 
@@ -346,7 +371,9 @@ function HelpCenter() {
 
           <div className="help-guide-step">
 
-            <span className="help-step-number">3</span>
+            <span className="help-step-number">
+              3
+            </span>
 
             <div>
 
@@ -364,7 +391,9 @@ function HelpCenter() {
 
           <div className="help-guide-step">
 
-            <span className="help-step-number">4</span>
+            <span className="help-step-number">
+              4
+            </span>
 
             <div>
 
@@ -381,7 +410,6 @@ function HelpCenter() {
           </div>
 
         </Modal.Body>
-
 
         <Modal.Footer>
 
@@ -406,7 +434,9 @@ function HelpCenter() {
       </Modal>
 
 
-      {/* PLANNER GUIDE POPUP */}
+      {/* =====================================
+          PLANNER GUIDE POPUP
+          ===================================== */}
 
       <Modal
         show={activeGuide === 'planner'}
@@ -415,16 +445,16 @@ function HelpCenter() {
         size="lg"
         scrollable
         className="help-modal"
+        aria-labelledby="planner-guide-title"
       >
 
         <Modal.Header closeButton>
 
-          <Modal.Title>
+          <Modal.Title id="planner-guide-title">
             Planner User Guide
           </Modal.Title>
 
         </Modal.Header>
-
 
         <Modal.Body>
 
@@ -432,6 +462,8 @@ function HelpCenter() {
             defaultActiveKey="0"
             className="help-accordion"
           >
+
+            {/* CREATING AN ACCOUNT */}
 
             <Accordion.Item eventKey="0">
 
@@ -442,23 +474,19 @@ function HelpCenter() {
               <Accordion.Body>
 
                 <ol>
-
                   <li>Select Admin.</li>
-
                   <li>Select Create Account.</li>
-
                   <li>Complete the registration form.</li>
-
                   <li>Create and confirm your password.</li>
-
                   <li>Submit your registration.</li>
-
                 </ol>
 
               </Accordion.Body>
 
             </Accordion.Item>
 
+
+            {/* SIGNING IN */}
 
             <Accordion.Item eventKey="1">
 
@@ -469,21 +497,18 @@ function HelpCenter() {
               <Accordion.Body>
 
                 <ol>
-
                   <li>Open the Admin Login page.</li>
-
                   <li>Enter your username and password.</li>
-
                   <li>Select Sign In.</li>
-
                   <li>Your dashboard will open.</li>
-
                 </ol>
 
               </Accordion.Body>
 
             </Accordion.Item>
 
+
+            {/* MANAGING YOUR PROFILE */}
 
             <Accordion.Item eventKey="2">
 
@@ -517,6 +542,8 @@ function HelpCenter() {
             </Accordion.Item>
 
 
+            {/* MANAGING INQUIRIES */}
+
             <Accordion.Item eventKey="3">
 
               <Accordion.Header>
@@ -526,23 +553,19 @@ function HelpCenter() {
               <Accordion.Body>
 
                 <ol>
-
                   <li>Open your dashboard.</li>
-
                   <li>Review assigned client inquiries.</li>
-
                   <li>Search, filter, or sort your inquiries.</li>
-
                   <li>Select View Details.</li>
-
                   <li>Contact your client directly.</li>
-
                 </ol>
 
               </Accordion.Body>
 
             </Accordion.Item>
 
+
+            {/* INQUIRY STATUSES */}
 
             <Accordion.Item eventKey="4">
 
@@ -612,6 +635,8 @@ function HelpCenter() {
             </Accordion.Item>
 
 
+            {/* SIGNING OUT */}
+
             <Accordion.Item eventKey="5">
 
               <Accordion.Header>
@@ -631,7 +656,6 @@ function HelpCenter() {
           </Accordion>
 
         </Modal.Body>
-
 
         <Modal.Footer>
 
@@ -656,7 +680,9 @@ function HelpCenter() {
       </Modal>
 
 
-      {/* TECHNICAL SUPPORT POPUP */}
+      {/* =====================================
+          TECHNICAL SUPPORT POPUP
+          ===================================== */}
 
       <Modal
         show={activeGuide === 'support'}
@@ -665,20 +691,22 @@ function HelpCenter() {
         size="lg"
         scrollable
         className="help-modal"
+        aria-labelledby="technical-support-title"
       >
 
         <Modal.Header closeButton>
 
-          <Modal.Title>
+          <Modal.Title id="technical-support-title">
             Technical Support
           </Modal.Title>
 
         </Modal.Header>
 
-
         <Modal.Body>
 
           <Accordion className="help-accordion">
+
+            {/* LOGIN PROBLEMS */}
 
             <Accordion.Item eventKey="0">
 
@@ -689,21 +717,18 @@ function HelpCenter() {
               <Accordion.Body>
 
                 <ul>
-
                   <li>Check your username and password.</li>
-
                   <li>Make sure Caps Lock is turned off.</li>
-
                   <li>Confirm that your account exists.</li>
-
                   <li>Refresh the page and try again.</li>
-
                 </ul>
 
               </Accordion.Body>
 
             </Accordion.Item>
 
+
+            {/* INQUIRY PROBLEMS */}
 
             <Accordion.Item eventKey="1">
 
@@ -714,21 +739,18 @@ function HelpCenter() {
               <Accordion.Body>
 
                 <ul>
-
                   <li>Confirm that a planner is selected.</li>
-
                   <li>Complete all required fields.</li>
-
                   <li>Check your email address.</li>
-
                   <li>Check your internet connection.</li>
-
                 </ul>
 
               </Accordion.Body>
 
             </Accordion.Item>
 
+
+            {/* WEBSITE PROBLEMS */}
 
             <Accordion.Item eventKey="2">
 
@@ -739,19 +761,17 @@ function HelpCenter() {
               <Accordion.Body>
 
                 <ul>
-
                   <li>Refresh your browser.</li>
-
                   <li>Check your internet connection.</li>
-
                   <li>Try a different web browser.</li>
-
                 </ul>
 
               </Accordion.Body>
 
             </Accordion.Item>
 
+
+            {/* PROFILE PROBLEMS */}
 
             <Accordion.Item eventKey="3">
 
@@ -762,15 +782,10 @@ function HelpCenter() {
               <Accordion.Body>
 
                 <ul>
-
                   <li>Confirm that you selected Save Profile.</li>
-
                   <li>Check for error messages.</li>
-
                   <li>Refresh your profile page.</li>
-
                   <li>Reopen the public planner directory.</li>
-
                 </ul>
 
               </Accordion.Body>
@@ -780,22 +795,28 @@ function HelpCenter() {
           </Accordion>
 
 
+          {/* SUBMIT SUPPORT REQUEST */}
+
           <div className="help-support-note mt-4">
 
             <h5>Still experiencing a problem?</h5>
 
-            <p className="mb-0">
-              Make a note of the problem, the page
-              you were using, and any error messages
-              you received. Online support requests
-              will be available in a future update.
-              Do not include passwords.
+            <p>
+              If these troubleshooting instructions
+              did not resolve your issue, submit a
+              support request for additional assistance.
             </p>
+
+            <Button
+              className="support-submit-button"
+              onClick={openSupportForm}
+            >
+              Submit a Support Request
+            </Button>
 
           </div>
 
         </Modal.Body>
-
 
         <Modal.Footer>
 
@@ -809,6 +830,16 @@ function HelpCenter() {
         </Modal.Footer>
 
       </Modal>
+
+
+      {/* =====================================
+          SUPPORT REQUEST FORM POPUP
+          ===================================== */}
+
+      <SupportRequestForm
+        show={showSupportForm}
+        onHide={() => setShowSupportForm(false)}
+      />
 
     </>
   );

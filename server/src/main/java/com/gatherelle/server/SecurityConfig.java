@@ -24,6 +24,8 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+import org.springframework.http.HttpMethod;
+
 @Configuration
 public class SecurityConfig {
 
@@ -108,6 +110,11 @@ public class SecurityConfig {
                 // Login / signup / logout / status
                 .requestMatchers(
                     "/api/auth/**"
+                ).permitAll()
+
+                .requestMatchers(
+                    HttpMethod.POST,
+                    "/api/support"
                 ).permitAll()
 
                 // Protected admin dashboard API

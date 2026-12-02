@@ -1872,3 +1872,200 @@ a:hover {
     transform: none;
   }
 }
+
+/* ==========================================
+   GATHERELLE SUPPORT REQUEST FORM
+   ========================================== */
+
+.support-request-modal .form-label {
+  color: #34302f;
+
+  font-size: 0.9rem;
+  font-weight: 600;
+
+  margin-bottom: 8px;
+}
+
+.support-request-modal .form-control,
+.support-request-modal .form-select {
+  border: 1px solid #ddd8d3;
+
+  border-radius: 10px;
+
+  padding: 11px 14px;
+
+  font-size: 0.95rem;
+
+  background-color: #fff;
+}
+
+.support-request-modal .form-control:focus,
+.support-request-modal .form-select:focus {
+  border-color: #a8b7a0;
+
+  box-shadow:
+    0 0 0 0.2rem rgba(168, 183, 160, 0.2);
+}
+
+.support-form-intro {
+  color: #786f6c;
+
+  line-height: 1.7;
+
+  margin-bottom: 25px;
+}
+
+
+/* SUPPORT SUBMIT BUTTON */
+
+.support-submit-button {
+  background-color: #7c1720 !important;
+
+  border-color: #7c1720 !important;
+
+  color: white !important;
+
+  border-radius: 10px;
+
+  padding: 10px 20px;
+
+  font-weight: 500;
+}
+
+.support-submit-button:hover {
+  background-color: #601018 !important;
+
+  border-color: #601018 !important;
+}
+
+.support-submit-button:disabled {
+  opacity: 0.65;
+}
+
+
+/* PRIVACY REMINDER */
+
+.support-security-note {
+  background-color: #fbf4e8;
+
+  border: 1px solid #e9dbc5;
+
+  border-radius: 12px;
+
+  padding: 15px;
+
+  color: #82612b;
+
+  font-size: 0.85rem;
+
+  line-height: 1.7;
+}
+
+
+/* SUCCESS MESSAGE */
+
+.support-success {
+  padding: 25px 10px;
+}
+
+.support-success-icon {
+  width: 75px;
+  height: 75px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 0 auto 20px;
+
+  background-color: #f0f4ed;
+
+  color: #536a59;
+
+  border: 2px solid #a8b7a0;
+
+  border-radius: 50%;
+
+  font-size: 2rem;
+}
+
+.support-success h3 {
+  font-family: Georgia, "Times New Roman", serif;
+
+  color: #536a59;
+
+  margin-bottom: 15px;
+}
+
+.support-success p {
+  color: #786f6c;
+
+  line-height: 1.7;
+}
+
+
+/* TICKET NUMBER */
+
+.support-ticket-box {
+  background-color: #f8eeee;
+
+  border: 1px solid #e5cecf;
+
+  border-radius: 14px;
+
+  padding: 20px;
+
+  margin-top: 25px;
+}
+
+.support-ticket-box small {
+  color: #786f6c;
+}
+
+.support-ticket-box h5 {
+  color: #7c1720;
+
+  margin-top: 10px;
+  margin-bottom: 0;
+
+  overflow-wrap: anywhere;
+
+  font-size: 1rem;
+}
+
+.support-open-status {
+  display: inline-block;
+
+  background-color: #eef3f6;
+
+  color: #526875;
+
+  border-radius: 20px;
+
+  padding: 5px 15px;
+
+  margin-left: 10px;
+
+  font-size: 0.85rem;
+
+  font-weight: 600;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+
+  .support-success {
+    padding: 15px 0;
+  }
+
+  .support-ticket-box {
+    padding: 15px;
+  }
+
+  .support-ticket-box h5 {
+    font-size: 0.85rem;
+  }
+
+}

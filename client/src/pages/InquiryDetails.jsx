@@ -9,6 +9,7 @@ import Button from 'react-bootstrap/Button';
 import Alert from 'react-bootstrap/Alert';
 import Spinner from 'react-bootstrap/Spinner';
 import Badge from 'react-bootstrap/Badge';
+import API_BASE_URL from "../config/api";
 
 function InquiryDetails() {
   const { id } = useParams();
@@ -25,7 +26,7 @@ function InquiryDetails() {
     async function loadInquiry() {
       try {
         const response = await fetch(
-          `http://localhost:8080/api/admin/inquiries/${id}`,
+          `${API_BASE_URL}/api/admin/inquiries/${id}`,
           {
             credentials: 'include',
           }

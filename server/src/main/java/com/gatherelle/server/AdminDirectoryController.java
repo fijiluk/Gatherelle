@@ -1,3 +1,4 @@
+
 package com.gatherelle.server;
 
 import java.util.List;
@@ -12,27 +13,30 @@ public class AdminDirectoryController {
 
     private final AdminRepository adminRepository;
 
-    public AdminDirectoryController(AdminRepository adminRepository) {
+    public AdminDirectoryController(
+            AdminRepository adminRepository) {
+
         this.adminRepository = adminRepository;
     }
 
     @GetMapping
     public List<AdminSummary> getAdmins() {
+
         return adminRepository.findAll()
-                .stream()
-                .map(admin -> new AdminSummary(
-                        admin.getId(),
-                        admin.getFirstName(),
-                        admin.getLastName(),
-                        admin.getBusinessName(),
-                        admin.getBio(),
-                        admin.getSpecialties(),
-                        admin.getServiceArea(),
-                        admin.getState(),
-                        admin.getCity(),
-                        admin.getCounty(),
-                        admin.getZipCodes()
-                ))
-                .toList();
+            .stream()
+            .map(admin -> new AdminSummary(
+                admin.getId(),
+                admin.getFirstName(),
+                admin.getLastName(),
+                admin.getBusinessName(),
+                admin.getBio(),
+                admin.getSpecialties(),
+                admin.getServiceArea(),
+                admin.getState(),
+                admin.getCity(),
+                admin.getCounty(),
+                admin.getZipCodes()
+            ))
+            .toList();
     }
 }

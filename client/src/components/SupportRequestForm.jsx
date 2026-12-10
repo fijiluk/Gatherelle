@@ -7,6 +7,7 @@ import Alert from 'react-bootstrap/Alert';
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Spinner from 'react-bootstrap/Spinner';
+import API_BASE_URL, { secureFetch } from "../config/api";
 
 const initialForm = {
   firstName: '',
@@ -82,8 +83,8 @@ function SupportRequestForm({ show, onHide }) {
 
     try {
 
-      const response = await fetch(
-        'http://localhost:8080/api/support',
+      const response = await secureFetch(
+        `${API_BASE_URL}/api/support`,
         {
           method: 'POST',
 

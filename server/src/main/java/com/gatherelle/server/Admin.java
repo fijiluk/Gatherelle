@@ -1,4 +1,7 @@
+
 package com.gatherelle.server;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -31,6 +34,7 @@ public class Admin {
     @Column(nullable = false, unique = true)
     private String username;
 
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @Column(nullable = false)
     private String password;
 
@@ -38,15 +42,10 @@ public class Admin {
     private String bio;
 
     private String specialties;
-
     private String serviceArea;
-
     private String state;
-
     private String city;
-
     private String county;
-
     private String zipCodes;
 
     public Admin() {

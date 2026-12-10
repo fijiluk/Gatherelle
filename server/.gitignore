@@ -93,3 +93,25 @@ desktop.ini
 *.tmp
 *.swp
 *.bak
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Local configuration
+application-local.properties
+application-local.yml
+
+# Database backups
+*.bak
+
+# Build files
+target/
+
+# Log files
+*.log
+
+# IDE files
+.vscode/
+.idea/

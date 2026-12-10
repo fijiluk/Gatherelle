@@ -3,6 +3,7 @@ import { Navigate } from 'react-router';
 
 import Container from 'react-bootstrap/Container';
 import Spinner from 'react-bootstrap/Spinner';
+import API_BASE_URL from "../config/api";
 
 function ProtectedRoute({ children }) {
   const [authenticated, setAuthenticated] = useState(null);
@@ -11,7 +12,7 @@ function ProtectedRoute({ children }) {
     async function checkAuthentication() {
       try {
         const response = await fetch(
-          'http://localhost:8080/api/auth/status',
+           `${API_BASE_URL}/api/auth/status`,
           {
             credentials: 'include',
           }

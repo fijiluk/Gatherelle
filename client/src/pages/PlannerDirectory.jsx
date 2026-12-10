@@ -9,6 +9,7 @@ import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
 import Alert from 'react-bootstrap/Alert';
 import Spinner from 'react-bootstrap/Spinner';
+import API_BASE_URL from "../config/api";
 
 function PlannerDirectory() {
   const [planners, setPlanners] =
@@ -27,7 +28,7 @@ function PlannerDirectory() {
     async function loadPlanners() {
       try {
         const response = await fetch(
-          'http://localhost:8080/api/admins'
+          `${API_BASE_URL}/api/admins`
         );
 
         if (!response.ok) {

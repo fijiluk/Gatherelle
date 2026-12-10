@@ -9,6 +9,7 @@ import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Alert from 'react-bootstrap/Alert';
 import Spinner from 'react-bootstrap/Spinner';
+import API_BASE_URL, { secureFetch } from "../config/api";
 
 function AdminProfile() {
   const [formData, setFormData] = useState({
@@ -38,7 +39,7 @@ function AdminProfile() {
     async function loadProfile() {
       try {
         const response = await fetch(
-          'http://localhost:8080/api/admin/profile',
+          `${API_BASE_URL}/api/admin/profile`,
           {
             credentials: 'include',
           }
@@ -108,8 +109,8 @@ function AdminProfile() {
     setMessage('');
 
     try {
-      const response = await fetch(
-        'http://localhost:8080/api/admin/profile',
+      const response = await secureFetch(
+        `${API_BASE_URL}/api/admin/profile`,
         {
           method: 'PUT',
 

@@ -6,6 +6,7 @@ import Card from 'react-bootstrap/Card';
 import Form from 'react-bootstrap/Form';
 import Button from 'react-bootstrap/Button';
 import Alert from 'react-bootstrap/Alert';
+import API_BASE_URL, { secureFetch } from "../config/api";
 
 function AdminLogin() {
   const navigate = useNavigate();
@@ -27,8 +28,8 @@ function AdminLogin() {
     loginData.append('password', password);
 
     try {
-      const response = await fetch(
-        'http://localhost:8080/api/auth/login',
+      const response = await secureFetch(
+        `${API_BASE_URL}/api/auth/login`,
         {
           method: 'POST',
           headers: {

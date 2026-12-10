@@ -10,6 +10,7 @@ import Form from 'react-bootstrap/Form';
 import Table from 'react-bootstrap/Table';
 import Alert from 'react-bootstrap/Alert';
 import Spinner from 'react-bootstrap/Spinner';
+import API_BASE_URL, { secureFetch } from "../config/api";
 
 function AdminDashboard() {
   const navigate = useNavigate();
@@ -48,16 +49,16 @@ function AdminDashboard() {
         profileResponse,
       ] = await Promise.all([
         fetch(
-          'http://localhost:8080/api/admin/inquiries',
+          `${API_BASE_URL}/api/admin/inquiries`,
           {
-            credentials: 'include',
+            credentials: "include"
           }
         ),
 
         fetch(
-          'http://localhost:8080/api/admin/profile',
+          `${API_BASE_URL}/api/admin/profile`,
           {
-            credentials: 'include',
+            credentials: "include"
           }
         ),
       ]);
@@ -100,40 +101,30 @@ function AdminDashboard() {
   }
 
 
-  async function updateStatus(
-    inquiryId,
-    newStatus
-  ) {
+  async function updateStatus(inquiryId, newStatus) {
     try {
-      const response = await fetch(
-        `http://localhost:8080/api/admin/inquiries/${inquiryId}/status`,
+      const response = await secureFetch(
+        `${API_BASE_URL}/api/admin/inquiries/${inquiryId}/status`,
         {
           method: 'PUT',
 
           credentials: 'include',
 
           headers: {
-            'Content-Type':
-              'application/json',
+            'Content-Type': 'text/plain',
           },
 
-          body: JSON.stringify({
-            status: newStatus,
-          }),
+          body: newStatus,
         }
       );
 
-
       if (!response.ok) {
         throw new Error(
-          'Unable to update status'
+          `Unable to update status: ${response.status}`
         );
       }
 
-
-      const updatedInquiry =
-        await response.json();
-
+      const updatedInquiry = await response.json();
 
       setInquiries((current) =>
         current.map((inquiry) =>
@@ -144,10 +135,7 @@ function AdminDashboard() {
       );
 
     } catch (error) {
-      console.error(
-        'Status update error:',
-        error
-      );
+      console.error('Status update error:', error);
 
       alert(
         'There was a problem updating the inquiry status.'
@@ -158,8 +146,8 @@ function AdminDashboard() {
 
   async function logout() {
     try {
-      await fetch(
-        'http://localhost:8080/api/auth/logout',
+      await secureFetch(
+        `${API_BASE_URL}/api/auth/logout`,
         {
           method: 'POST',
           credentials: 'include',

@@ -6,6 +6,7 @@ import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Alert from 'react-bootstrap/Alert';
 import Card from 'react-bootstrap/Card';
+import API_BASE_URL, { secureFetch } from "../config/api";
 
 function InquiryForm({
   selectedAdminId,
@@ -53,8 +54,8 @@ function InquiryForm({
     setSubmitting(true);
 
     try {
-      const response = await fetch(
-        'http://localhost:8080/api/inquiries',
+      const response = await secureFetch(
+        `${API_BASE_URL}/api/inquiries`,
         {
           method: 'POST',
 
